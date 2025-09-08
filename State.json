@@ -1,0 +1,65 @@
+{
+  "cookies": [
+    {
+      "name": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODkyMDgwZTNjNTk3NjNjZjZhMDljYzciLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NDU2MzgzOCwiZXhwIjoxNzU0NTYzODk4fQ.pfVLlL0ZIzlry_VPo0ywLDvWpnzi0-T-eIetNEwxsD8",
+      "domain": "www.wedzen.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "isNewUser",
+      "value": "false",
+      "domain": "www.wedzen.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "userId",
+      "value": "6892080e3c59763cf6a09cc7",
+      "domain": "www.wedzen.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "role",
+      "value": "user",
+      "domain": "www.wedzen.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_ga_FT12MR9QQ6",
+      "value": "GS2.1.s1755237941$o1$g0$t1755237941$j60$l0$h0",
+      "domain": ".wedzen.in",
+      "path": "/",
+      "expires": 1789797941.547889,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_ga",
+      "value": "GA1.1.1126434932.1755237941",
+      "domain": ".wedzen.in",
+      "path": "/",
+      "expires": 1789797941.549093,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
