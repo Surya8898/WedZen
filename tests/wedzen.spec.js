@@ -1,78 +1,34 @@
 const {test,expect,request}=require('@playwright/test');
 const {endtoendpage} =require('../pages/endtoendpage.spec');
+const {Basepage} = require('../Base/Baseclass.spec');
 const dataset = JSON.parse(JSON.stringify(require('../testdata/endtoendtestdata.json')));
 
-//const addcookies = require('./Utils/addcookies');
-//const { TIMEOUT } = require('dns');
 let page;
 var EndToEndPage;
 
-//let token;
 
-// test.beforeAll(async()=>{
 
-//     const Reqcontext=await request.newContext();
-
-//     const apiresponse=await Reqcontext.post("https://prod.api.wedzen.in/api/auth/verify-otp",{
-
-//         data : {phone: "+919789464073", otp: "821263"}
-
-//     })
-
-// const loginresponsejson= await apiresponse.json();
-// token=loginresponsejson.token;
-
-// console.log(token);
-   
-// });
-
-async function checkUrl(playwrightcontext,URL){
-
-    const Response = await playwrightcontext.get(URL);
-
-    console.log(URL);
-
-    if(Response.ok()){
-
-        console.log(`url is working: ${URL}`);
-        return true;
-    }
-    else{
-
-        console.log(`url is not working: ${Response.status()}`);
-        return false;
-    }
-}
-
-test.describe('Website Test Suite', () => {
-
-  test.beforeAll(async ({ playwright }) => {
-    const apiContext = await request.newContext();
-    const isUrlWorking = await checkUrl(apiContext, 'https://www.wedzen.in/');
-    console.log(isUrlWorking)
-    if (!isUrlWorking) {
-      throw new Error('URL is broken. Stopping tests.');
-    }
-    
-  });
 
 test.beforeEach('auto login', async({browser})=>{
 
  const context=await browser.newContext({storageState:'State.json'});
-// const addcoo=new addcookies();
-// await addcoo.addappcookies(page);
+
   page=await context.newPage();
+
   EndToEndPage=new endtoendpage(page);
-  await EndToEndPage.Goto(page);
- await page.goto("https://www.wedzen.in/");
+  await EndToEndPage.URLcheck(request);
+  
+  await EndToEndPage.Goto();
+
+//await page.goto("https://www.wedzen.in/");
 // await context.storageState({path: 'State.json'});
 
  });
 
  test('logincheck',async()=>{
 
-// EndToEndPage=new endtoendpage(page);
- await EndToEndPage.profileclick.click();
+
+ await EndToEndPage.profileclick.click({force:true});
  const loginstatus=await EndToEndPage.logoutText.isVisible();
 
 expect(loginstatus).toBeTruthy();
@@ -89,7 +45,7 @@ console.log(title);
 
 for (const data of dataset)
 {
-test.only(`Basic wedding package enquiry test for ${data.name}`, async ()=>{
+test(`Basic wedding package enquiry test for ${data.name}`, async ()=>{
 
   //await page.locator("//div[text()='Wedding Packages']").first().click();
 
@@ -132,5 +88,5 @@ console.log(Actualist);
 
 });
 
-});
+
 
