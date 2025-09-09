@@ -8,7 +8,8 @@ this.page=page;
 this.profileclick=this.page.locator(".cursor-pointer");
 this.logoutText=this.page.locator("//div[text()='Logout']");
 this.weddingselect=this.page.getByText("Wedding Packages");
-this.BasicwedSelect=this.page.locator("//*[text()='Basic Wedding Package']")
+//this.BasicwedSelect=this.page.locator("//*[text()='Basic Wedding Package']")
+this.BasicwedSelect=this.page.locator("//div[text()='Basic Wedding Package']")
 this.BasicwedPrice=this.page.locator("div.flex-grow div.items-center p");
 this.Basicwedtitle=this.page.locator("text='Basic Wedding Package'");
 this.sendenquirybutton=this.page.getByRole('button',{ name: 'Send Enquiry' });
