@@ -22,12 +22,6 @@ this.sortoption=this.page.getByRole('option', { name: 'Low to High' });
 
 }
 
-async Goto ()
-{
-return this.page.goto("https://www.wedzen.in/");
-
-}
-
  async checkUrl(playwrightcontext,URL){
 
     const Response = await playwrightcontext.get(URL);

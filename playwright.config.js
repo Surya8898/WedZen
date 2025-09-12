@@ -8,6 +8,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  retries:1,
 
   timeout: 40000,
 
@@ -19,6 +20,8 @@ export default defineConfig({
 
   use: {
 
+    baseURL: 'https://www.wedzen.in/',
+
     browserName: 'chromium',
 
     javaScriptEnabled: true,
@@ -27,11 +30,13 @@ export default defineConfig({
 
     screenshot: 'on',
     trace: 'on',
+    viewport:{width:1620,height:1080},
    
 
   },
 
-  reporter:'html',
+  //reporter:'html',
+  reporter: [["line"], ["allure-playwright"]],
 
 
    

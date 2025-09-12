@@ -1,6 +1,6 @@
 const {test,expect,request}=require('@playwright/test');
 const {endtoendpage} =require('../pages/endtoendpage.spec');
-const {Basepage} = require('../Base/Baseclass.spec');
+const {BasePage} = require('../Base/BasePage.spec');
 const dataset = JSON.parse(JSON.stringify(require('../testdata/endtoendtestdata.json')));
 
 let page;
@@ -17,8 +17,10 @@ test.beforeEach('auto login', async({browser})=>{
 
   EndToEndPage=new endtoendpage(page);
   await EndToEndPage.URLcheck(request);
+  let basepage= new BasePage(page);
+  await basepage.navigateTo();
   
-  await EndToEndPage.Goto();
+  //await EndToEndPage.Goto();
 
 //await page.goto("https://www.wedzen.in/");
 // await context.storageState({path: 'State.json'});
@@ -50,13 +52,13 @@ test(`Basic wedding package enquiry test for ${data.name}`, async ()=>{
   //await page.locator("//div[text()='Wedding Packages']").first().click();
 
   await EndToEndPage.weddingselect.nth(1).click();
-  await EndToEndPage.BasicwedSelect.click();
-  await EndToEndPage.BasicwedSelect.click();
+  await EndToEndPage.BasicwedSelect.dblclick();
+  //await EndToEndPage.BasicwedSelect.click({});
   const price= await EndToEndPage.BasicwedPrice.first().textContent();
   expect(await EndToEndPage.Basicwedtitle.nth(1).isVisible()).toBeTruthy();
    await page.waitForTimeout(2000);
   await EndToEndPage.sendenquirybutton.click({ force: true });
-    await EndToEndPage.sendenquirybutton.click({ force: true });
+  await EndToEndPage.sendenquirybutton.click({ force: true });
   await EndToEndPage.username.waitFor({
     state: 'visible',
     timeout:20000,
